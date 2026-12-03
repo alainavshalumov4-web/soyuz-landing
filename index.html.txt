@@ -1,0 +1,328 @@
+ 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Космический корабль «Союз» | Роскосмос</title>
+    <style>
+        :root {
+            --primary: #003366;
+            --secondary: #ff4500;
+            --bg-dark: #0b0f1a;
+            --text-light: #f4f4f4;
+            --text-gray: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            background: radial-gradient(...) url('https://images.unsplash.com/photo-1582137274431-339a352041be?q=80&w=2070&auto=format&fit=crop') no-repeat center/cover;
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+            transition: color 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(0, 51, 102, 0.8) 0%, var(--bg-dark) 70%), url('https://images.unsplash.com/photo-1582137274431-339a352041be?q=80&w=2070&auto=format&fit=crop') no-repeat center/cover;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.8));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0, 51, 102, 0.8);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: var(--secondary);
+            color: #000;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 69, 0, 0.5);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--secondary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 80px 0;
+            background: rgba(0, 51, 102, 0.1);
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .about {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .about-image {
+                order: -1;
+            }
+            .nav-links {
+                display: none; /* Упрощение для демо */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Роскосмос</div>
+                <ul class="nav-links">
+                    <li><a href="#about">О корабле</a></li>
+                    <li><a href="#features">Характеристики</a></li>
+                    <li><a href="#stats">Факты</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Космический корабль «Союз»</h1>
+            <p>Легендарная надежность и передовые технологии для покорения космоса. Более 160 успешных пилотируемых миссий.</p>
+            <a href="#about" class="btn">Узнать больше</a>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Ключевые особенности</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Универсальность</h3>
+                    <p>Используется для доставки экипажей на МКС, спасательных операций и научных миссий.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Безопасность</h3>
+                    <p>Многоуровневая система аварийного спасения и проверенная временем конструкция.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Модернизация</h3>
+                    <p>Серия «Союз МС» оснащена цифровой системой управления и улучшенной стыковкой.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-text">
+                <h2>История и назначение</h2>
+                <p>Космический корабль «Союз» — один из самых надежных транспортных средств в истории космонавтики. Разработанный в 1960-х годах под руководством С. П. Королёва, он стал основой советской, а затем и российской пилотируемой программы. Сегодня модификации «Союз МС» продолжают обеспечивать доступ человека в космос, оставаясь символом инженерной мысли и международного сотрудничества.</p>
+                <br>
+                <p>Основные задачи корабля: доставка и возвращение экипажей, транспортировка грузов, выполнение автономных научных экспериментов на орбите.</p>
+            </div>
+            <div class="about-image">
+                <!-- Сюда можно вставить ваше фото или заменить src на локальный файл -->
+                <img src="https://images.unsplash.com/photo-1592736158473-b41c07a3fb7c?q=80&w=2070&auto=format&fit=crop" alt="Космический корабль Союз в космосе">
+            </div>
+        </div>
+    </section>
+
+    <section id="stats" class="stats">
+        <div class="container">
+            <h2 class="section-title">Цифры и факты</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>160+</h3>
+                    <p>Успешных пилотируемых полётов</p>
+                </div>
+                <div class="stat-item">
+                    <h3>3 чел.</h3>
+                    <p>Вместимость экипажа</p>
+                </div>
+                <div class="stat-item">
+                    <h3>240 сут.</h3>
+                    <p>Ресурс работы в составе станции</p>
+                </div>
+                <div class="stat-item">
+                    <h3>7.9 км/с</h3>
+                    <p>Орбитальная скорость</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <p>&copy; 2024 Роскосмос. Все права защищены.</p>
+            <p>Государственная корпорация по космической деятельности</p>
+        </div>
+    </footer>
+</body>
+</html>
